@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رستوران نورا</title>
+
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <link href="Css/mainStyle.css" rel="stylesheet" />
+    <link href="Css/header-or-btn-Style.css" rel="stylesheet" />
+    <link href="Css/slider.css" rel="stylesheet" />
+    <link href="Css/style-modal.css" rel="stylesheet" />
+    <link href="Css/footer.css" rel="stylesheet" />
+    <link rel="icon" href="Images/icon/icons8-essen-100.png" />
+  </head>
+
+  <body class="h-full">
+    <div class="app-wrapper" id="app">
+      <!-- Header -->
+      <header
+        style="
+          background: var(--primary);
+          position: sticky;
+          top: 0;
+          z-index: 100;
+        "
+      >
+        <div
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 14px; flex: 1">
+            <div
+              style="
+                width: 50px;
+                height: 50px;
+                background: linear-gradient(
+                  135deg,
+                  var(--secondary) 0%,
+                  #e8c547 100%
+                );
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+              "
+            >
+              🍽️
+            </div>
+            <h1
+              id="site-title"
+              class="header-logo"
+              style="margin: 0; font-size: 26px"
+            >
+              رستوران نورا
+            </h1>
+          </div>
+          <nav
+            style="
+              display: flex;
+              align-items: center;
+              gap: 28px;
+              flex: 1;
+              justify-content: center;
+            "
+            id="main-nav"
+          >
+            <a
+              class="nav-link"
+              style="text-decoration: none; cursor: pointer"
+              data-page="home"
+              >خانه</a
+            >
+            <a
+              class="nav-link"
+              style="text-decoration: none; cursor: pointer"
+              data-page="menu"
+              href="pages/menu-page.html"
+              target="_blank"
+              >منو</a
+            >
+            <a
+              class="nav-link"
+              style="text-decoration: none; cursor: pointer"
+              data-page="about"
+              href="pages/about-page.html"
+              target="_blank"
+              >درباره ما</a
+            >
+            <a
+              class="nav-link"
+              style="text-decoration: none; cursor: pointer"
+              data-page="contact"
+              href="pages/contact-page.html"
+              >تماس</a
+            >
+          </nav>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 18px;
+              flex: 1;
+              justify-content: flex-end;
+            "
+          >
+            <button
+              id="cart-btn"
+              style="
+                position: relative;
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--secondary);
+                transition: all 0.3s;
+              "
+              title="سبد خرید"
+            >
+              <i
+                data-lucide="shopping-cart"
+                style="width: 24px; height: 24px"
+              ></i>
+              <span class="cart-badge" id="cart-count" style="display: none"
+                >0</span
+              >
+            </button>
+            <button
+              id="favorites-btn"
+              style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--secondary);
+                transition: all 0.3s;
+              "
+              title="علاقه‌مندی‌ها"
+            >
+              <i data-lucide="heart" style="width: 24px; height: 24px"></i>
+            </button>
+            <button
+              id="profile-btn"
+              style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--secondary);
+                transition: all 0.3s;
+              "
+              title="حساب کاربری"
+            >
+              <i data-lucide="user" style="width: 24px; height: 24px"></i>
+            </button>
+            <button
+              id="auth-btn"
+              class="btn-primary"
+              style="padding: 10px 22px; font-size: 12px"
+            >
+              ورود
+            </button>
+          </div>
+        </div>
+      </header>
+      <!--End Header -->
+      <!-- Pages Container -->
+      <main id="pages-container">
+        <!-- Home Page -->
+        <section id="page-home">
+          <!-- Hero -->
+          <div
+            class="hero-section"
+            style="padding: 80px 20px; text-align: center"
+          >
+            <div style="position: relative; z-index: 1">
+              <h2
+                id="hero-title"
+                style="
+                  color: var(--secondary);
+                  font-size: 48px;
+                  font-weight: 900;
+                  margin: 0 0 16px;
+                  letter-spacing: -1px;
+                "
+              >
+                رستوران نورا
+              </h2>
+              <p
+                id="hero-subtitle"
+                style="
+                  color: #d4c5a9;
+                  font-size: 20px;
+                  margin: 0 0 40px;
+                  line-height: 1.8;
+                  font-weight: 400;
+                "
+              >
+                طعم اصیل ایرانی با لمسی از دنیای مدرن
+              </p>
+              <!-- Slider -->
+              <div class="slider-container" style="margin-bottom: 40px">
+                <div class="slider-wrapper" id="slider-wrapper">
+                  <div class="slider-item">🍱</div>
+                  <div class="slider-item">🍲</div>
+                  <div class="slider-item">🍽️</div>
+                </div>
+                <button class="slider-arrow prev" id="slider-prev">❯</button>
+                <button class="slider-arrow next" id="slider-next">❮</button>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: center;
+                    gap: 8px;
+                    margin-top: 20px;
+                  "
+                >
+                  <div class="slider-dot active" onclick="moveSlider(0)"></div>
+                  <div class="slider-dot" onclick="moveSlider(1)"></div>
+                  <div class="slider-dot" onclick="moveSlider(2)"></div>
+                </div>
+              </div>
+              <button
+                class="btn-primary pulse-anim"
+                onclick="navigateTo('menu')"
+                style="font-size: 16px; padding: 16px 40px"
+              >
+                🔥 مشاهده منو
+              </button>
+            </div>
+          </div>
+          <!--End Slider -->
+          <!-- Featured -->
+          <div style="max-width: 1200px; margin: 0 auto; padding: 60px 20px">
+            <h3
+              style="
+                text-align: center;
+                font-size: 28px;
+                color: var(--primary);
+                margin-bottom: 40px;
+                font-weight: 700;
+              "
+            >
+              ✨ غذاهای ویژه امروز
+            </h3>
+            <div
+              id="featured-foods"
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 24px;
+              "
+            ></div>
+          </div>
+          <!--End Featured -->
+          <!-- Categories Preview -->
+          <div style="background: var(--primary); padding: 60px 20px">
+            <div style="max-width: 1200px; margin: 0 auto; text-align: center">
+              <h3
+                style="
+                  color: var(--secondary);
+                  font-size: 28px;
+                  margin-bottom: 40px;
+                "
+              >
+                دسته‌بندی غذاها
+              </h3>
+              <div
+                id="category-preview"
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                  gap: 20px;
+                "
+              ></div>
+            </div>
+          </div>
+        </section>
+        <!--End Categories Preview -->
+        <!-- Menu Page -->
+        <section id="page-menu" style="display: none">
+          <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px">
+            <h2
+              style="
+                text-align: center;
+                font-size: 32px;
+                color: var(--primary);
+                margin-bottom: 24px;
+              "
+            >
+              🍽️ منوی رستوران
+            </h2>
+            <!--End Menu Page -->
+            <!-- Search -->
+            <div
+              style="max-width: 500px; margin: 0 auto 24px; position: relative"
+            >
+              <input
+                type="text"
+                id="search-input"
+                class="input-field"
+                placeholder="جستجوی غذا..."
+                style="padding-right: 40px"
+                autocomplete="off"
+              />
+              <i
+                data-lucide="search"
+                style="
+                  position: absolute;
+                  right: 12px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  width: 18px;
+                  height: 18px;
+                  color: #999;
+                "
+              ></i>
+            </div>
+            <!--End Search -->
+            <!-- Category Tabs -->
+            <div
+              id="category-tabs"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+                margin-bottom: 32px;
+              "
+            ></div>
+            <!--End Category Tabs -->
+            <!-- Food Grid -->
+            <div
+              id="food-grid"
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 24px;
+              "
+            ></div>
+          </div>
+        </section>
+        <!--End Food Grid -->
+        <!-- About Page -->
+        <section id="page-about" style="display: none">
+          <div
+            style="
+              max-width: 800px;
+              margin: 0 auto;
+              padding: 60px 20px;
+              text-align: center;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary);
+                font-size: 32px;
+                margin-bottom: 24px;
+              "
+            >
+              درباره رستوران نور
+            </h2>
+            <div style="font-size: 64px; margin-bottom: 24px">🏛️</div>
+            <p
+              style="
+                font-size: 16px;
+                line-height: 2;
+                color: #555;
+                margin-bottom: 32px;
+              "
+            >
+              رستوران نور با الهام از معماری اصیل ایرانی و ترکیب آن با سبک مدرن،
+              فضایی منحصر به فرد برای تجربه طعم‌های اصیل ایرانی و غذاهای
+              بین‌المللی فراهم کرده است. ما با استفاده از تازه‌ترین مواد اولیه و
+              دستور پخت‌های سنتی، بهترین غذاها را برای شما آماده می‌کنیم.
+            </p>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+              "
+            >
+              <div
+                style="
+                  background: white;
+                  padding: 24px;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                "
+              >
+                <div style="font-size: 36px; margin-bottom: 12px">👨‍🍳</div>
+                <h4 style="color: var(--primary)">سرآشپزهای حرفه‌ای</h4>
+                <p style="color: #777; font-size: 14px">
+                  تیم آشپزی ما با سال‌ها تجربه
+                </p>
+              </div>
+              <div
+                style="
+                  background: white;
+                  padding: 24px;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                "
+              >
+                <div style="font-size: 36px; margin-bottom: 12px">🌿</div>
+                <h4 style="color: var(--primary)">مواد تازه</h4>
+                <p style="color: #777; font-size: 14px">
+                  استفاده از بهترین مواد اولیه
+                </p>
+              </div>
+              <div
+                style="
+                  background: white;
+                  padding: 24px;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                "
+              >
+                <div style="font-size: 36px; margin-bottom: 12px">🚚</div>
+                <h4 style="color: var(--primary)">ارسال سریع</h4>
+                <p style="color: #777; font-size: 14px">
+                  تحویل در کمتر از ۴۵ دقیقه
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!--End About Page -->
+        <!-- Contact Page -->
+        <section id="page-contact" style="display: none">
+          <div style="max-width: 600px; margin: 0 auto; padding: 60px 20px">
+            <h2
+              style="
+                text-align: center;
+                color: var(--primary);
+                font-size: 32px;
+                margin-bottom: 32px;
+              "
+            >
+              📞 تماس با ما
+            </h2>
+            <form
+              id="contact-form"
+              style="
+                background: white;
+                padding: 32px;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+              "
+              method="post"
+            >
+              <div style="margin-bottom: 16px">
+                <label
+                  style="
+                    display: block;
+                    margin-bottom: 6px;
+                    font-weight: 600;
+                    font-size: 14px;
+                  "
+                  >نام و نام خانوادگی</label
+                >
+                <input
+                  type="text"
+                  class="input-field"
+                  id="contact-name"
+                  placeholder="نام شما"
+                  autocomplete="off"
+                />
+              </div>
+              <div style="margin-bottom: 16px">
+                <label
+                  style="
+                    display: block;
+                    margin-bottom: 6px;
+                    font-weight: 600;
+                    font-size: 14px;
+                  "
+                  >ایمیل</label
+                >
+                <input
+                  type="email"
+                  class="input-field"
+                  id="contact-email"
+                  placeholder="email@example.com"
+                  dir="ltr"
+                  autocomplete="off"
+                />
+              </div>
+              <div style="margin-bottom: 16px">
+                <label
+                  style="
+                    display: block;
+                    margin-bottom: 6px;
+                    font-weight: 600;
+                    font-size: 14px;
+                  "
+                  >پیام</label
+                >
+                <textarea
+                  class="input-field"
+                  id="contact-message"
+                  rows="4"
+                  placeholder="پیام خود را بنویسید..."
+                  autocomplete="off"
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%">
+                ارسال پیام
+              </button>
+            </form>
+            <div style="text-align: center; margin-top: 32px; color: #666">
+              <p>📍 ملایر خیابان سعدی - پلاک 574</p>
+              <p>📞 ۰۲۱-۱۲۳۴۵۶۷۸</p>
+              <p>✉️ info@noora-restaurant.ir</p>
+            </div>
+          </div>
+        </section>
+        <!--End Contact Page -->
+        <!-- Profile Page -->
+        <section id="page-profile" style="display: none">
+          <div style="max-width: 900px; margin: 0 auto; padding: 40px 20px">
+            <h2
+              style="
+                color: var(--primary);
+                font-size: 28px;
+                margin-bottom: 24px;
+              "
+            >
+              👤 حساب کاربری
+            </h2>
+            <div
+              style="display: grid; grid-template-columns: 220px 1fr; gap: 24px"
+            >
+              <!--End Profile Page -->
+              <!-- Sidebar -->
+              <div
+                style="
+                  background: white;
+                  border-radius: 12px;
+                  padding: 16px;
+                  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+                "
+              >
+                <div
+                  id="profile-user-info"
+                  style="
+                    text-align: center;
+                    padding-bottom: 16px;
+                    border-bottom: 1px solid #eee;
+                    margin-bottom: 12px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 60px;
+                      height: 60px;
+                      background: var(--secondary);
+                      border-radius: 50%;
+                      margin: 0 auto 8px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 24px;
+                    "
+                  >
+                    👤
+                  </div>
+                  <p style="font-weight: 700; margin: 0" id="profile-name">
+                    کاربر
+                  </p>
+                </div>
+                <button
+                  class="profile-tab"
+                  data-tab="orders"
+                  style="
+                    width: 100%;
+                    text-align: right;
+                    padding: 10px 12px;
+                    border: none;
+                    background: var(--surface);
+                    border-radius: 8px;
+                    cursor: pointer;
+                    margin-bottom: 6px;
+                    font-weight: 500;
+                  "
+                >
+                  🛒 سفارشات اخیر
+                </button>
+                <button
+                  class="profile-tab"
+                  data-tab="payments"
+                  style="
+                    width: 100%;
+                    text-align: right;
+                    padding: 10px 12px;
+                    border: none;
+                    background: transparent;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    margin-bottom: 6px;
+                  "
+                >
+                  💳 پرداخت‌ها
+                </button>
+                <button
+                  class="profile-tab"
+                  data-tab="favorites"
+                  style="
+                    width: 100%;
+                    text-align: right;
+                    padding: 10px 12px;
+                    border: none;
+                    background: transparent;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    margin-bottom: 6px;
+                  "
+                >
+                  ❤️ علاقه‌مندی‌ها
+                </button>
+                <button
+                  class="profile-tab"
+                  data-tab="settings"
+                  style="
+                    width: 100%;
+                    text-align: right;
+                    padding: 10px 12px;
+                    border: none;
+                    background: transparent;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    margin-bottom: 6px;
+                  "
+                >
+                  ⚙️ تنظیمات
+                </button>
+                <button
+                  id="logout-btn"
+                  style="
+                    width: 100%;
+                    text-align: right;
+                    padding: 10px 12px;
+                    border: none;
+                    background: transparent;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    color: var(--accent);
+                    font-weight: 500;
+                    margin-top: 12px;
+                  "
+                >
+                  🚪 خروج
+                </button>
+              </div>
+              <!-- Content -->
+              <div
+                style="
+                  background: white;
+                  border-radius: 12px;
+                  padding: 24px;
+                  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+                "
+              >
+                <div id="profile-orders" class="profile-section active">
+                  <h3 style="margin: 0 0 16px; color: var(--primary)">
+                    سفارشات اخیر
+                  </h3>
+                  <div id="orders-list"></div>
+                </div>
+                <div id="profile-payments" class="profile-section">
+                  <h3 style="margin: 0 0 16px; color: var(--primary)">
+                    تاریخچه پرداخت‌ها
+                  </h3>
+                  <div id="payments-list"></div>
+                </div>
+                <div id="profile-favorites" class="profile-section">
+                  <h3 style="margin: 0 0 16px; color: var(--primary)">
+                    غذاهای مورد علاقه
+                  </h3>
+                  <div id="favorites-list"></div>
+                </div>
+                <div id="profile-settings" class="profile-section">
+                  <h3 style="margin: 0 0 16px; color: var(--primary)">
+                    تنظیمات حساب
+                  </h3>
+                  <form id="settings-form" method="post">
+                    <div style="margin-bottom: 16px">
+                      <label
+                        style="
+                          display: block;
+                          margin-bottom: 6px;
+                          font-weight: 600;
+                          font-size: 14px;
+                        "
+                        >نام</label
+                      >
+                      <input
+                        type="text"
+                        class="input-field"
+                        id="settings-name"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <div style="margin-bottom: 16px">
+                      <label
+                        style="
+                          display: block;
+                          margin-bottom: 6px;
+                          font-weight: 600;
+                          font-size: 14px;
+                        "
+                        >ایمیل</label
+                      >
+                      <input
+                        type="email"
+                        class="input-field"
+                        id="settings-email"
+                        dir="ltr"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <div style="margin-bottom: 16px">
+                      <label
+                        style="
+                          display: block;
+                          margin-bottom: 6px;
+                          font-weight: 600;
+                          font-size: 14px;
+                        "
+                        >شماره تماس</label
+                      >
+                      <input
+                        type="tel"
+                        class="input-field"
+                        id="settings-phone"
+                        dir="ltr"
+                        placeholder="09123456789"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <button type="submit" class="btn-primary">
+                      ذخیره تغییرات
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Cart Modal -->
+      <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content" style="max-width: 550px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 24px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary)">🛒 سبد خرید</h3>
+            <button
+              onclick="closeModal('cart-modal')"
+              style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                font-size: 20px;
+              "
+            >
+              ✕
+            </button>
+          </div>
+          <div id="cart-items"></div>
+          <div
+            id="cart-summary"
+            style="
+              border-top: 2px solid #eee;
+              padding-top: 16px;
+              margin-top: 16px;
+              display: none;
+            "
+          >
+            <div style="margin-bottom: 12px">
+              <label
+                style="
+                  font-size: 13px;
+                  font-weight: 600;
+                  display: block;
+                  margin-bottom: 4px;
+                "
+                >کد تخفیف</label
+              >
+              <div style="display: flex; gap: 8px">
+                <input
+                  type="text"
+                  class="input-field"
+                  id="discount-code"
+                  placeholder="کد تخفیف را وارد کنید"
+                  style="flex: 1"
+                  autocomplete="off"
+                />
+                <button
+                  class="btn-outline"
+                  id="apply-discount-btn"
+                  style="padding: 8px 14px; font-size: 13px"
+                >
+                  اعمال
+                </button>
+              </div>
+              <p
+                id="discount-msg"
+                style="font-size: 12px; margin-top: 4px; display: none"
+              ></p>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+                margin-bottom: 8px;
+              "
+            >
+              <span>جمع:</span><span id="cart-subtotal">۰ تومان</span>
+            </div>
+            <div
+              id="cart-discount-row"
+              style="
+                display: none;
+                justify-content: space-between;
+                font-size: 14px;
+                margin-bottom: 8px;
+                color: green;
+              "
+            >
+              <span>تخفیف:</span><span id="cart-discount-amount">۰ تومان</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--primary);
+              "
+            >
+              <span>مبلغ نهایی:</span><span id="cart-total">۰ تومان</span>
+            </div>
+            <button
+              class="btn-primary"
+              style="width: 100%; margin-top: 16px"
+              id="checkout-btn"
+            >
+              ثبت سفارش
+            </button>
+          </div>
+          <p
+            id="cart-empty"
+            style="text-align: center; color: #999; padding: 32px 0"
+          >
+            سبد خرید خالی است
+          </p>
+        </div>
+      </div>
+      <!-- Auth Modal -->
+      <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 24px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary)" id="auth-title">
+              ورود
+            </h3>
+            <button
+              onclick="closeModal('auth-modal')"
+              style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                font-size: 20px;
+              "
+            >
+              ✕
+            </button>
+          </div>
+          <!-- Login Form -->
+          <form id="login-form" method="post">
+            <div style="margin-bottom: 16px">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-weight: 600;
+                  font-size: 14px;
+                "
+                for="login-email"
+                >شماره همراه</label
+              >
+              <input
+                type="tel"
+                class="input-field"
+                id="login-email"
+                dir="ltr"
+                placeholder="09123457899"
+                autocomplete="off"
+              />
+              <p class="error-msg" id="login-email-error">
+                فرمت ایمیل صحیح نیست
+              </p>
+            </div>
+            <div style="margin-bottom: 16px">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-weight: 600;
+                  font-size: 14px;
+                "
+                for="login-password"
+                >رمز عبور</label
+              >
+              <input
+                type="password"
+                class="input-field"
+                id="login-password"
+                placeholder="رمز عبور"
+                autocomplete="off"
+              />
+              <p class="error-msg" id="login-password-error">
+                رمز عبور باید حداقل ۶ کاراکتر باشد
+              </p>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%">
+              ورود
+            </button>
+            <p
+              style="
+                text-align: center;
+                margin-top: 16px;
+                font-size: 14px;
+                color: #666;
+              "
+            >
+              حساب ندارید؟
+              <a
+                style="
+                  color: var(--secondary);
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+                id="show-register"
+                >ثبت‌نام کنید</a
+              >
+            </p>
+          </form>
+          <!-- Register Form -->
+          <form id="register-form" style="display: none" method="post">
+            <div style="margin-bottom: 16px">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-weight: 600;
+                  font-size: 14px;
+                "
+                for="reg-name"
+                >نام و نام خانوادگی</label
+              >
+              <input
+                type="text"
+                class="input-field"
+                id="reg-name"
+                placeholder="نام کامل"
+                autocomplete="off"
+              />
+              <p class="error-msg" id="reg-name-error">
+                نام باید حداقل ۳ کاراکتر باشد
+              </p>
+            </div>
+            <div style="margin-bottom: 16px">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-weight: 600;
+                  font-size: 14px;
+                "
+                for="reg-email"
+                >ایمیل</label
+              >
+              <input
+                type="email"
+                class="input-field"
+                id="reg-email"
+                dir="ltr"
+                placeholder="email@example.com"
+                autocomplete="off"
+              />
+              <p class="error-msg" id="reg-email-error">فرمت ایمیل صحیح نیست</p>
+            </div>
+            <div style="margin-bottom: 16px">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-weight: 600;
+                  font-size: 14px;
+                "
+                for="reg-phone"
+                >شماره موبایل</label
+              >
+              <input
+                type="tel"
+                class="input-field"
+                id="reg-phone"
+                dir="ltr"
+                placeholder="09123456789"
+                autocomplete="off"
+              />
+              <p class="error-msg" id="reg-phone-error">
+                شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود
+              </p>
+            </div>
+            <div style="margin-bottom: 16px">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-weight: 600;
+                  font-size: 14px;
+                "
+                for="reg-password"
+                >رمز عبور</label
+              >
+              <input
+                type="password"
+                class="input-field"
+                id="reg-password"
+                placeholder="حداقل ۶ کاراکتر"
+                autocomplete="off"
+              />
+              <p class="error-msg" id="reg-password-error">
+                رمز عبور باید حداقل ۶ کاراکتر باشد
+              </p>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%">
+              ثبت‌نام
+            </button>
+            <p
+              style="
+                text-align: center;
+                margin-top: 16px;
+                font-size: 14px;
+                color: #666;
+              "
+            >
+              حساب دارید؟
+              <a
+                style="
+                  color: var(--secondary);
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+                id="show-login"
+                >وارد شوید</a
+              >
+            </p>
+          </form>
+        </div>
+      </div>
+      <!-- Food Detail Modal -->
+      <div class="modal-overlay" id="food-detail-modal">
+        <div class="modal-content" style="max-width: 600px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 16px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary)" id="detail-name"></h3>
+            <button
+              onclick="closeModal('food-detail-modal')"
+              style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                font-size: 20px;
+              "
+            >
+              ✕
+            </button>
+          </div>
+          <div
+            id="detail-img"
+            style="
+              width: 100%;
+              height: 200px;
+              border-radius: 12px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 72px;
+              margin-bottom: 16px;
+              background: linear-gradient(135deg, #f0e6d6, #e8dcc8);
+            "
+          ></div>
+          <p
+            id="detail-desc"
+            style="color: #555; line-height: 1.8; margin-bottom: 12px"
+          ></p>
+          <div style="margin-bottom: 12px">
+            <h4 style="color: var(--primary); margin: 0 0 8px">
+              مواد تشکیل‌دهنده:
+            </h4>
+            <p id="detail-ingredients" style="color: #666; font-size: 14px"></p>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 16px;
+            "
+          >
+            <span
+              style="
+                text-decoration: line-through;
+                color: #999;
+                font-size: 14px;
+              "
+              id="detail-original-price"
+            ></span>
+            <span
+              style="color: var(--accent); font-weight: 800; font-size: 20px"
+              id="detail-price"
+            ></span>
+            <span class="badge-discount" id="detail-discount"></span>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 16px;
+            "
+          >
+            <label style="font-weight: 600; font-size: 14px">تعداد:</label>
+            <button
+              class="btn-outline"
+              style="
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              id="detail-minus"
+            >
+              −
+            </button>
+            <span
+              id="detail-qty"
+              style="
+                font-size: 18px;
+                font-weight: 700;
+                min-width: 30px;
+                text-align: center;
+              "
+              >1</span
+            >
+            <button
+              class="btn-outline"
+              style="
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              id="detail-plus"
+            >
+              +
+            </button>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <button class="btn-primary" style="flex: 1" id="detail-add-cart">
+              افزودن به سبد
+            </button>
+            <button
+              class="btn-outline"
+              id="detail-fav"
+              title="افزودن به علاقه‌مندی‌ها"
+            >
+              ❤️
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer
+        style="
+          background: var(--primary);
+          color: #b0a990;
+          padding: 40px 20px;
+          margin-top: 60px;
+        "
+      >
+        <div
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+          "
+        >
+          <div>
+            <h4 style="color: var(--secondary); margin: 0 0 12px">
+              رستوران نورا
+            </h4>
+            <p style="font-size: 14px; line-height: 1.8">
+              تجربه‌ای بی‌نظیر از غذاهای اصیل ایرانی و بین‌المللی
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--secondary); margin: 0 0 12px">
+              دسترسی سریع
+            </h4>
+            <p
+              style="font-size: 14px; cursor: pointer"
+              onclick="navigateTo('menu')"
+            >
+              منو
+            </p>
+            <p
+              style="font-size: 14px; cursor: pointer"
+              onclick="navigateTo('about')"
+            >
+              درباره ما
+            </p>
+            <p
+              style="font-size: 14px; cursor: pointer"
+              onclick="navigateTo('contact')"
+            >
+              تماس
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--secondary); margin: 0 0 12px">
+              ارتباط با ما
+            </h4>
+            <p style="font-size: 14px">📞 ۰۲۱-۱۲۳۴۵۶۷۸</p>
+            <p style="font-size: 14px">✉️ info@noora-restaurantnoora.ir</p>
+            <p style="font-size: 14px">📍 ملایر - خیابان سعدی</p>
+          </div>
+        </div>
+        <div
+          style="
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #2a4a3a;
+            font-size: 13px;
+          "
+        >
+          © ۱۴۰۳ رستوران نورا - تمامی حقوق محفوظ است
+        </div>
+      </footer>
+    </div>
+    <script>
+      // ============ FOOD DATA (JSON) ============
+      const foodData = [
+        // Iranian Foods
+        {
+          id: '1',
+          name: 'چلو کباب کوبیده',
+          category: 'ایرانی',
+          emoji: '🥩',
+          description:
+            'کباب کوبیده اصیل ایرانی با برنج ایرانی مرغوب و گوجه کبابی',
+          ingredients: 'گوشت گوسفندی، پیاز، زعفران، برنج ایرانی، گوجه، کره',
+          price: 285000,
+          discount: 15,
+          featured: true
+        },
+        {
+          id: '2',
+          name: 'قورمه سبزی',
+          category: 'ایرانی',
+          emoji: '🥘',
+          description: 'خورشت قورمه سبزی خانگی با لوبیا قرمز و گوشت گوسفندی',
+          ingredients: 'سبزی قورمه، لوبیا قرمز، گوشت گوسفندی، لیمو عمانی، تره',
+          price: 195000,
+          discount: 10,
+          featured: true
+        },
+        {
+          id: '3',
+          name: 'جوجه کباب',
+          category: 'ایرانی',
+          emoji: '🍗',
+          description: 'جوجه کباب زعفرانی با سینه مرغ تازه و سس مخصوص',
+          ingredients: 'سینه مرغ، زعفران، لیمو، ماست، فلفل دلمه‌ای',
+          price: 225000,
+          discount: 20,
+          featured: true
+        },
+        {
+          id: '4',
+          name: 'فسنجان',
+          category: 'ایرانی',
+          emoji: '🍲',
+          description: 'خورشت فسنجان با گردو و رب انار اصل',
+          ingredients: 'مرغ، گردو، رب انار، پیاز، شکر، دارچین',
+          price: 235000,
+          discount: 12,
+          featured: false
+        },
+        {
+          id: '5',
+          name: 'زرشک پلو با مرغ',
+          category: 'ایرانی',
+          emoji: '🍚',
+          description: 'زرشک پلو معطر با مرغ زعفرانی',
+          ingredients: 'برنج، زرشک، مرغ، زعفران، کره، پسته',
+          price: 215000,
+          discount: 8,
+          featured: false
+        },
+        {
+          id: '6',
+          name: 'آبگوشت سنتی',
+          category: 'ایرانی',
+          emoji: '🫕',
+          description: 'آبگوشت اصیل ایرانی با نخود و لوبیا',
+          ingredients: 'گوشت گوسفندی، نخود، لوبیا، سیب‌زمینی، گوجه، پیاز',
+          price: 165000,
+          discount: 5,
+          featured: false
+        },
+        {
+          id: '7',
+          name: 'باقالی پلو با ماهیچه',
+          category: 'ایرانی',
+          emoji: '🍖',
+          description: 'باقالی پلو با ماهیچه گوسفندی آب‌پز شده',
+          ingredients: 'برنج، باقالی، ماهیچه گوسفندی، شوید، زعفران',
+          price: 310000,
+          discount: 10,
+          featured: false
+        },
+        {
+          id: '8',
+          name: 'خورش هویج',
+          category: 'ایرانی',
+          emoji: '🥕',
+          description: 'خورشت هویج و سیب با گوشت گوسفندی',
+          ingredients: 'هویج، سیب، گوشت، دارچین، شکر',
+          price: 185000,
+          discount: 8,
+          featured: false
+        },
+        {
+          id: '9',
+          name: 'کتای ماهی',
+          category: 'ایرانی',
+          emoji: '🐟',
+          description: 'ماهی کتای تازه با سس محلی',
+          ingredients: 'ماهی کتای، لیمو، سیر، روغن زیتون',
+          price: 295000,
+          discount: 12,
+          featured: false
+        },
+        {
+          id: '10',
+          name: 'فالوده شیرازی',
+          category: 'ایرانی',
+          emoji: '🍨',
+          description: 'فالوده سنتی شیرازی با بستنی',
+          ingredients: 'نشاسته، شربت، بستنی، فندق',
+          price: 95000,
+          discount: 0,
+          featured: false
+        },
+        // International
+        {
+          id: '11',
+          name: 'پاستا آلفردو',
+          category: 'ایتالیایی',
+          emoji: '🍝',
+          description: 'پاستا با سس آلفردو خامه‌ای و مرغ گریل شده',
+          ingredients: 'پاستا فتوچینی، خامه، پنیر پارمزان، مرغ، سیر',
+          price: 195000,
+          discount: 15,
+          featured: true
+        },
+        {
+          id: '12',
+          name: 'پیتزا مارگاریتا',
+          category: 'ایتالیایی',
+          emoji: '🍕',
+          description: 'پیتزا ایتالیایی با خمیر دست‌ساز و مواد تازه',
+          ingredients: 'خمیر پیتزا، سس گوجه، موزارلا، ریحان تازه',
+          price: 175000,
+          discount: 10,
+          featured: false
+        },
+        {
+          id: '13',
+          name: 'ریسوتو قارچ',
+          category: 'ایتالیایی',
+          emoji: '🍚',
+          description: 'ریسوتو سفید با قارچ تازه و پنیر',
+          ingredients: 'برنج آربوریو، قارچ، پنیر، شراب سفید',
+          price: 215000,
+          discount: 12,
+          featured: false
+        },
+        {
+          id: '14',
+          name: 'سوشی سالمون',
+          category: 'ژاپنی',
+          emoji: '🍣',
+          description: 'سوشی تازه با ماهی سالمون نروژی',
+          ingredients: 'برنج سوشی، سالمون، نوری، سرکه برنج، واسابی',
+          price: 320000,
+          discount: 18,
+          featured: true
+        },
+        {
+          id: '15',
+          name: 'رامن ژاپنی',
+          category: 'ژاپنی',
+          emoji: '🍜',
+          description: 'رامن با آبگوشت ۱۲ ساعته و تخم‌مرغ نیمه‌پز',
+          ingredients: 'نودل رامن، آبگوشت استخوان، تخم‌مرغ، نوری، پیازچه',
+          price: 210000,
+          discount: 10,
+          featured: false
+        },
+        {
+          id: '16',
+          name: 'تمپورا میگو',
+          category: 'ژاپنی',
+          emoji: '🍤',
+          description: 'میگو سرخ شده با خمیر بسیار سبک',
+          ingredients: 'میگو، آرد سرخ شدن، سس دیپ',
+          price: 185000,
+          discount: 8,
+          featured: false
+        },
+        {
+          id: '17',
+          name: 'برگر واگیو',
+          category: 'فست‌فود',
+          emoji: '🍔',
+          description: 'برگر با گوشت واگیو و سس مخصوص خانه',
+          ingredients: 'گوشت واگیو، نان بریوش، کاهو، گوجه، پنیر چدار، سس',
+          price: 265000,
+          discount: 20,
+          featured: true
+        },
+        {
+          id: '18',
+          name: 'ناگت مرغ ترد',
+          category: 'فست‌فود',
+          emoji: '🍟',
+          description: 'ناگت مرغ ترد شده با سس گلی',
+          ingredients: 'سینه مرغ، سس دیپ، سیب‌زمینی',
+          price: 125000,
+          discount: 15,
+          featured: false
+        },
+        {
+          id: '19',
+          name: 'تاکو مکزیکی',
+          category: 'مکزیکی',
+          emoji: '🌮',
+          description: 'تاکو با گوشت چرخ‌کرده ادویه‌دار و سالسا تازه',
+          ingredients: 'نان تورتیلا، گوشت، لوبیا، کاهو، پنیر، سالسا',
+          price: 155000,
+          discount: 12,
+          featured: false
+        },
+        {
+          id: '20',
+          name: 'انچیلادا',
+          category: 'مکزیکی',
+          emoji: '🌯',
+          description: 'انچیلادا با گوشت و سس تند مکزیکی',
+          ingredients: 'تورتیلا، گوشت، فلفل، سس',
+          price: 175000,
+          discount: 10,
+          featured: false
+        },
+        {
+          id: '21',
+          name: 'سالاد سزار',
+          category: 'سالاد',
+          emoji: '🥗',
+          description: 'سالاد سزار کلاسیک با مرغ گریل و سس سزار خانگی',
+          ingredients: 'کاهو رومن، مرغ گریل، نان تست، پنیر پارمزان، سس سزار',
+          price: 145000,
+          discount: 8,
+          featured: false
+        },
+        {
+          id: '22',
+          name: 'سالاد شرقی',
+          category: 'سالاد',
+          emoji: '🥙',
+          description: 'سالاد شرقی با رشته‌های سرخ شده',
+          ingredients: 'کاهو، گوجه، خیار، رشته',
+          price: 125000,
+          discount: 5,
+          featured: false
+        },
+        {
+          id: '23',
+          name: 'استیک ریب‌آی',
+          category: 'گریل',
+          emoji: '🥩',
+          description: 'استیک ریب‌آی با پخت مدیوم‌ریر و سس قارچ',
+          ingredients: 'گوشت ریب‌آی، سس قارچ، سیب‌زمینی، کره، رزماری',
+          price: 385000,
+          discount: 15,
+          featured: false
+        },
+        {
+          id: '24',
+          name: 'مرغ شش‌گرام',
+          category: 'گریل',
+          emoji: '🍗',
+          description: 'مرغ شش‌گراج با سس بوربن',
+          ingredients: 'سینه مرغ، بوربن، دیژون',
+          price: 215000,
+          discount: 10,
+          featured: false
+        }
+      ]
+    </script>
+    <script src="Js/main.js"></script>
+    <script src="Js/slider.js"></script>
+    <script src="Js/elementSDK.js"></script>
+  </body>
+</html>

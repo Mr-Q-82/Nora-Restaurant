@@ -1,0 +1,45 @@
+/* FOOTER */
+footer {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    #1a2847 50%,
+    #2d1b3d 100%
+  );
+  border-top: 2px solid rgba(212, 175, 55, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(212, 175, 55, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+footer h4 {
+  background: linear-gradient(135deg, var(--secondary) 0%, #e8c547 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+footer p {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+footer p:hover {
+  color: var(--secondary);
+  transform: translateX(5px);
+}
+
+body {
+  box-sizing: border-box;
+}
